@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e1015">
+<title>群聊工作台</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%234c8dff'/%3E%3Ctext y='72' x='50' text-anchor='middle' font-size='58'%3E%F0%9F%92%AC%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- 顶栏 -->
+  <header class="topbar">
+    <button class="icon-btn only-small" id="btnSidebar" title="成员">☰</button>
+    <div class="group-title">
+      <h1 id="groupName" title="点击重命名">工作群</h1>
+      <div class="sub" id="groupSub">还没有配置模型</div>
+    </div>
+    <div class="top-actions">
+      <label class="relay-switch" title="开启后，智能体之间可以互相 @ 接着做">
+        <input type="checkbox" id="autoRelay">
+        <span>自动接力</span>
+      </label>
+      <button class="icon-btn" id="btnBoard" title="任务看板">📋</button>
+      <button class="icon-btn" id="btnSettings" title="设置">⚙</button>
+    </div>
+  </header>
+
+  <!-- 左侧：群成员 -->
+  <aside class="sidebar" id="sidebar">
+    <div class="side-head">
+      <span>群成员</span>
+      <button class="mini-btn" id="btnAddAgent">+ 加人</button>
+    </div>
+    <div class="member-list" id="memberList"></div>
+    <div class="side-foot">
+      <button class="ghost-btn" id="btnNotice">群公告</button>
+      <button class="ghost-btn" id="btnProviders">模型接入</button>
+    </div>
+  </aside>
+
+  <!-- 中间：对话 -->
+  <main class="chat">
+    <div class="messages" id="messages"></div>
+
+    <div class="composer">
+      <div class="mention-bar" id="mentionBar"></div>
+      <div class="composer-row">
+        <button class="icon-btn small" id="btnMention" title="@ 成员">@</button>
+        <textarea id="input" rows="1" placeholder="发目标、派活，或 @ 某人让他接话…"></textarea>
+        <button class="send-btn" id="btnSend" title="发送（Enter）">发送</button>
+        <button class="stop-btn hidden" id="btnStop" title="停止接力">停止</button>
+      </div>
+      <div class="composer-hint">
+        <span id="composerStatus"></span>
+      </div>
+    </div>
+  </main>
+
+  <!-- 右侧：任务看板 -->
+  <aside class="board" id="board">
+    <div class="side-head">
+      <span>任务看板</span>
+      <button class="mini-btn" id="btnClearTasks" title="清空看板">清空</button>
+    </div>
+    <div class="board-body" id="boardBody"></div>
+  </aside>
+
+</div>
+
+<div id="modalRoot"></div>
+<div id="toastRoot"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
