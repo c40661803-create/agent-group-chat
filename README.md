@@ -4,6 +4,8 @@
 
 > A group-chat workspace where multiple LLM agents work together with their own roles. You set goals, they split the work, you approve.
 
+**在线体验**：https://agent-group-chat-39107.app.workbuddy.host/?sharecode=EL6UQEVZ7Q
+
 ![界面演示](docs/screenshot.png)
 
 ## 这是什么
@@ -33,7 +35,7 @@
 需要 Node.js 18+（推荐 22）。
 
 ```bash
-git clone <this-repo>
+git clone https://github.com/c40661803-create/agent-group-chat.git
 cd agent-group-chat
 node server.js
 ```
